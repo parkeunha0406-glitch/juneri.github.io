@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박은하 강사 C안</title>
+<meta name="claude:search" content="AI 미디어 콘텐츠·디지털마케팅 강사의 개인 홈페이지 세 번째 디자인. 사진 전시회 콘셉트로, 액자가 걸린 갤러리 벽 일러스트, 작품 캡션 형식의 강의 소개, 연도별 연보와 분류 필터, 문의 연락처가 있는 한국어 원페이지 포트폴리오.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#151413);--wall:light-dark(#f2f1ee,#1e1d1b);--ink:light-dark(#141414,#f1efe9);--mute:light-dark(#5f5c57,#b3aea5);
+--mg:light-dark(#d6006f,#ff4fa3);--line:light-dark(#dcd9d3,#36332f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;font-weight:700;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+a{color:inherit}
+.band{padding-block:clamp(44px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:58ch;margin:0 0 40px;font-size:17px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mg);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:62px;flex-wrap:wrap}
+nav b{font:700 19px "IBM Plex Sans KR","Noto Sans KR",sans-serif;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:10px 2px}
+nav a:hover{color:var(--mg)}
+nav .cta{color:var(--mg);font-weight:700}
+@media(max-width:640px){nav .links{display:none}}
+
+.hero{background:var(--wall)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .role{color:var(--mg);font-weight:700;margin:0 0 12px}
+.hero h1{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;font-weight:700;font-size:clamp(68px,10vw,132px);line-height:1;margin-bottom:28px;letter-spacing:-.01em}
+.hero .plate{border-left:3px solid var(--mg);padding:4px 0 4px 18px;margin:0 0 32px;font-size:clamp(18px,1.9vw,21px);line-height:1.6;max-width:24em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--ink)}
+.btn.f{background:var(--ink);color:var(--bg)}
+.hero svg{display:block;width:100%;height:auto}
+
+.statement .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,6vw,96px)}
+@media(max-width:860px){.statement .wrap{grid-template-columns:minmax(0,1fr)}}
+.statement p{margin:0 0 16px;font-size:17px;max-width:62ch}
+.statement em{font-style:normal;color:var(--mg);font-weight:700}
+.figs{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:28px}
+.figs strong{display:block;font:700 clamp(40px,5vw,60px)/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif}
+.figs span{font-size:14px;color:var(--mute)}
+
+.works{background:var(--wall)}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:clamp(20px,3vw,44px)}
+.wk figure{margin:0}
+.fr{background:var(--bg);padding:14px;border:10px solid var(--ink);box-shadow:0 18px 30px -18px rgba(0,0,0,.45)}
+.fr svg{display:block;width:100%;height:auto}
+.wk figcaption{margin-top:18px;padding-left:14px;border-left:2px solid var(--line)}
+.wk h3{font-size:22px;margin-bottom:6px}
+.wk p{margin:0;color:var(--mute);font-size:15px}
+.wk small{display:block;margin-top:6px;color:var(--mg);font-weight:700;font-size:14px}
+.also{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,56px)}
+.also h3{font-size:20px;margin-bottom:14px}
+.tg{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0}
+.tg li{font-size:16px;font-weight:500}
+.tg li::after{content:" /";color:var(--line)}
+.tg li:last-child::after{content:""}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{padding:11px 0;border-bottom:1px solid var(--line);font-weight:500}
+
+.cv .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.cv .lead{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:8px}
+.flt button{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.yr{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding:18px 0}
+@media(max-width:600px){.yr{grid-template-columns:minmax(0,1fr);gap:4px}}
+.yr>b{font:700 clamp(28px,3.4vw,40px)/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif}
+.yr ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.yr li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline}
+.yr i{font-style:normal;font-size:13px;font-weight:700;color:var(--mute)}
+.yr li span{display:block;font-size:14px;color:var(--mute)}
+.yr li.aw{color:var(--mg);font-weight:700}
+.yr li.aw i{color:var(--mg)}
+
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact .lead{color:inherit;opacity:.72}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:18px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.cl small{width:56px;font-size:14px;opacity:.7}
+.cl strong{font:700 clamp(19px,2.6vw,28px)/1.25 "IBM Plex Sans KR","Noto Sans KR",sans-serif;overflow-wrap:anywhere;margin-right:auto}
+.cl button,.cl a.go{min-height:44px;padding:0 18px;border:0;background:var(--mg);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>박은하</b>
+  <span class="links"><a href="#statement">소개</a> <a href="#works">강의</a> <a href="#cv">연보</a></span>
+  <a class="cta" href="#contact">강의 문의 →</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <p class="role">AI 미디어 콘텐츠 · 디지털마케팅 강사</p>
+    <h1>박은하</h1>
+    <p class="plate">홍보 현장에서 쓰는 방식 그대로,<br>강의실에서 바로 쓸 수 있는 콘텐츠를 완성합니다.</p>
+    <div class="btns"><a class="btn f" href="#works">강의 둘러보기</a><a class="btn" href="#contact">문의하기</a></div>
+  </div>
+  <svg viewBox="0 0 620 470" role="img" aria-label="사진과 영상, AI 이미지 액자가 걸린 갤러리 벽과 벤치 일러스트">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc9de"/><stop offset="1" stop-color="#fff1f6"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
+      <linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <!-- light pools -->
+    <path d="M150 0 L210 0 L290 330 L70 330Z" fill="url(#lt)" opacity=".55"/>
+    <path d="M420 0 L480 0 L560 330 L340 330Z" fill="url(#lt)" opacity=".55"/>
+    <!-- floor -->
+    <rect x="0" y="390" width="620" height="80" fill="#d9d6cf"/>
+    <rect x="0" y="384" width="620" height="8" fill="#c7c3bb"/>
+    <!-- big landscape photo -->
+    <rect x="66" y="70" width="234" height="176" fill="#141414"/>
+    <rect x="78" y="82" width="210" height="152" fill="#fff"/>
+    <rect x="90" y="94" width="186" height="128" fill="url(#g1)"/>
+    <circle cx="238" cy="126" r="16" fill="#d6006f"/>
+    <path d="M90 222 L140 160 L170 192 L210 140 L276 222Z" fill="#141414"/>
+    <path d="M210 140 L276 222 L236 222Z" fill="#3a3a3a"/>
+    <rect x="70" y="250" width="234" height="10" fill="#000" opacity=".08"/>
+    <!-- portrait b&w -->
+    <rect x="328" y="70" width="110" height="140" fill="#141414"/>
+    <rect x="338" y="80" width="90" height="120" fill="#fff"/>
+    <rect x="346" y="88" width="74" height="104" fill="url(#g2)"/>
+    <circle cx="383" cy="128" r="16" fill="#e8e8e8"/>
+    <path d="M355 192 Q358 156 383 152 Q408 156 411 192Z" fill="#e8e8e8"/>
+    <!-- vertical video frame -->
+    <rect x="462" y="58" width="96" height="164" rx="14" fill="#141414"/>
+    <rect x="470" y="68" width="80" height="144" rx="8" fill="#d6006f"/>
+    <circle cx="510" cy="140" r="20" fill="#fff"/>
+    <path d="M503 129 L521 140 L503 151Z" fill="#d6006f"/>
+    <!-- small AI piece -->
+    <rect x="328" y="232" width="110" height="80" fill="#141414"/>
+    <rect x="336" y="240" width="94" height="64" fill="#fff"/>
+    <path d="M383 252 Q386 268 402 272 Q386 276 383 292 Q380 276 364 272 Q380 268 383 252Z" fill="#d6006f"/>
+    <!-- card news -->
+    <rect x="462" y="244" width="96" height="96" fill="#141414"/>
+    <rect x="470" y="252" width="80" height="80" fill="#fff"/>
+    <rect x="478" y="260" width="64" height="30" fill="#ffc9de"/>
+    <rect x="478" y="298" width="48" height="7" fill="#141414"/>
+    <rect x="478" y="312" width="34" height="5" fill="#8a8a8a"/>
+    <!-- wall label -->
+    <rect x="178" y="282" width="92" height="44" fill="#fff"/>
+    <rect x="188" y="292" width="60" height="6" fill="#141414"/>
+    <rect x="188" y="304" width="44" height="4" fill="#8a8a8a"/>
+    <rect x="188" y="313" width="52" height="4" fill="#8a8a8a"/>
+    <!-- bench -->
+    <rect x="150" y="352" width="300" height="20" rx="3" fill="#141414"/>
+    <rect x="150" y="352" width="300" height="5" rx="2" fill="#3a3a3a"/>
+    <rect x="170" y="372" width="12" height="40" fill="#141414"/>
+    <rect x="418" y="372" width="12" height="40" fill="#141414"/>
+    <ellipse cx="300" cy="418" rx="170" ry="8" fill="#000" opacity=".12"/>
+  </svg>
+</div></header>
+
+<section id="statement" class="statement band"><div class="wrap">
+  <h2>사진의 눈으로<br>AI 콘텐츠를<br>가르칩니다</h2>
+  <div>
+    <p>안녕하세요. 강사 박은하입니다. 사진을 전공하고 <em>미디어아트로 공학박사 학위</em>를 받았으며, 10년 넘게 학교·대학·지역 교육기관에서 사진과 영상을 가르쳐 왔습니다.</p>
+    <p>현재는 의료재단에서 <em>홍보 콘텐츠 제작 실무</em>를 맡고 있고, 그 경험을 바탕으로 AI를 활용한 이미지·영상·홍보물 제작과 디지털마케팅을 강의합니다.</p>
+    <p>도구 사용법에 그치지 않고, 촬영·편집하는 사람의 눈으로 "무엇이 좋은 결과물인지"를 보는 감각까지 함께 길러 수강생이 <em>수업 안에서 직접 결과물을 완성</em>하도록 돕습니다.</p>
+    <div class="figs">
+      <div><strong>10년+</strong><span>사진·영상 강의 경력</span></div>
+      <div><strong>박사</strong><span>미디어아트 공학박사</span></div>
+      <div><strong>6개</strong><span>보유 자격증</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="works" class="works band"><div class="wrap">
+  <h2>강의</h2>
+  <p class="lead">세 가지 메인 강의는 모두 실습으로 진행하고, 수업이 끝나면 내 손으로 만든 결과물이 남습니다.</p>
+  <div class="wk" id="wk"></div>
+  <div class="also">
+    <div><h3>강의 가능 주제</h3><ul class="tg" id="tg"></ul></div>
+    <div><h3>최근 진행 강의</h3><ul class="rl" id="rl"></ul></div>
+  </div>
+</div></section>
+
+<section id="cv" class="cv band"><div class="wrap">
+  <div class="top">
+    <div><h2>연보</h2><p class="lead">강의, 실무, 학력, 자격을 연도순으로 정리했습니다.</p></div>
+    <div class="flt" id="flt" role="group" aria-label="분류 선택"></div>
+  </div>
+  <div id="years"></div>
+</div></section>
+
+<section id="contact" class="contact band"><div class="wrap">
+  <div>
+    <h2>강의·협업 문의</h2>
+    <p class="lead">기관 출강, 특강, 교육과정 운영, 홍보 콘텐츠 협업 모두 편하게 연락 주세요.</p>
+  </div>
+  <ul class="cl">
+    <li><small>이메일</small><strong id="mail">parkeunha0406@gmail.com</strong><button data-c="mail">복사</button></li>
+    <li><small>전화</small><strong id="tel">010.4326.6852</strong><button data-c="tel">복사</button></li>
+    <li><small>블로그</small><strong>blog.naver.com/photoartedu</strong><a class="go" href="https://blog.naver.com/photoartedu" target="_blank" rel="noopener">방문</a></li>
+  </ul>
+</div></section>
+
+<footer>© 2026 박은하. All rights reserved.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const art={
+  a:'<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#ffc9de"/><circle cx="150" cy="42" r="16" fill="#d6006f"/><path d="M0 150 L60 70 L95 110 L135 60 L200 150Z" fill="#141414"/><rect x="74" y="18" width="52" height="88" rx="8" fill="none" stroke="#fff" stroke-width="4"/></svg>',
+  b:'<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#141414"/><rect x="24" y="22" width="44" height="106" rx="6" fill="#fff"/><rect x="78" y="22" width="44" height="106" rx="6" fill="#d6006f"/><rect x="132" y="22" width="44" height="106" rx="6" fill="#fff"/><path d="M92 62 L112 75 L92 88Z" fill="#fff"/></svg>',
+  c:'<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#f2f1ee"/><rect x="22" y="18" width="76" height="114" fill="#fff" stroke="#141414" stroke-width="3"/><rect x="30" y="26" width="60" height="44" fill="#d6006f"/><rect x="30" y="80" width="46" height="7" fill="#141414"/><rect x="30" y="94" width="34" height="5" fill="#8a8a8a"/><rect x="110" y="34" width="70" height="70" fill="#141414"/><path d="M145 48 Q148 64 164 68 Q148 72 145 88 Q142 72 126 68 Q142 64 145 48Z" fill="#ffc9de"/></svg>'
+};
+const wk=[["a","사진 촬영과 편집","스마트폰 촬영부터 편집까지, AI를 활용한 이미지 제작","결과물: 보정한 사진, AI 이미지"],["b","AI 영상 제작","숏폼 기획부터 AI 영상 실습·심화까지","결과물: 숏폼·AI 영상"],["c","AI 이미지·홍보물 디자인","카드뉴스, 포스터, 상세페이지 제작","결과물: 카드뉴스, 포스터, 상세페이지"]];
+$("wk").innerHTML=wk.map(w=>`<figure><div class="fr">${art[w[0]]}</div><figcaption><h3>${w[1]}</h3><p>${w[2]}</p><small>${w[3]}</small></figcaption></figure>`).join("");
+$("tg").innerHTML=["스마트폰 사진 촬영·보정","스마트폰 AI 미디어 콘텐츠","숏폼 마케팅","유튜브 채널 기획","유튜브 스튜디오 활용","AI 활용 디지털마케팅","AI 미디어 리터러시","AI 윤리·저작권"].map(t=>`<li>${t}</li>`).join("");
+$("rl").innerHTML=["‘제품의 가치’를 100% 담아내는 스마트폰 사진 촬영·보정","숏핑(숏폼 쇼핑) 시대, 기획부터 숏폼으로!","동물 캐릭터 인터뷰 AI 영상 만들기","AI 이미지 생성 콘텐츠 디자인","AI로 만드는 상세페이지","채널 기획 및 유튜브 스튜디오 활용","AI 마케팅 윤리 및 저작권 가이드라인"].map(t=>`<li>${t}</li>`).join("");
+
+const cv=[
+  [2026,"강의","포천여성경력온센터 (포천여성새일센터)","AI 활용 디지털마케팅 과정 · 2026.08–09"],
+  [2024,"실무","의료법인 보성의료재단","홍보 콘텐츠 제작·관리 (원내 영상, SNS, 포스터·홍보물) · 2024.11–현재"],
+  [2020,"자격","평생교육사","교육부"],
+  [2019,"자격","사회복지사","보건복지부"],
+  [2018,"강의","숭실대학교 글로벌미래교육원 멀티미디어학부","사진 촬영과 감상 · 2018.03–06, 2019.03–06"],
+  [2018,"자격","사진기능사","한국산업인력공단"],
+  [2017,"학력","숭실대학교 미디어아트 공학박사","2014.03–2017.02"],
+  [2016,"강의","가톨릭대학교 디지털미디어학부","디지털 콘텐츠 창작 입문(포토샵), 인터랙션 디자인 · 2016.03–12"],
+  [2014,"학력","숭실대학교 미디어아트 공학석사","2012.03–2014.02"],
+  [2014,"자격","예술심리 상담전문가","한국상담교육원"],
+  [2013,"자격","예술심리 상담사 1급","한국상담교육원"],
+  [2013,"자격","문화예술교육사 2급","문화체육관광부"],
+  [2012,"학력","중앙대학교 사진학 미술학사","2008.03–2012.02"],
+  [2012,"실무","우리문화뉴스","기사 작성, 사진·영상 촬영 · 2012.01–2024.12"],
+  [2012,"실무","숭실대학교 MAAT LAB","미디어아트 연구원 (석·박사 연구조교) · 2012.09–2016.02"],
+  [2012,"강의","한국문화예술교육진흥원","노인 대상 사진분야 예술강사 · 2012.05–12"],
+  [2011,"수상","학교문화예술교육 우수교안 공모전 사진분야 우수상","한국문화예술교육진흥원"],
+  [2010,"강의","강서미디어센터","‘디카 무작정 따라하기’ 사진강사 · 2010.01–2011.03"],
+  [2009,"강의","한국문화예술교육진흥원","학교 사진분야 예술강사 7년 · 2009.09–2016.12"]
+];
+const cats=["전체","강의","실무","학력","자격·수상"];
+let cur="전체";
+const match=c=>cur==="전체"||cur===c||(cur==="자격·수상"&&(c==="자격"||c==="수상"));
+const draw=()=>{
+  $("flt").innerHTML=cats.map(c=>`<button data-k="${c}" aria-pressed="${c===cur}">${c}</button>`).join("");
+  const ys=[...new Set(cv.filter(r=>match(r[1])).map(r=>r[0]))];
+  $("years").innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><ul>${cv.filter(r=>r[0]===y&&match(r[1])).map(r=>`<li class="${r[1]==="수상"?"aw":""}"><i>${r[1]}</i><div>${r[2]}<span>${r[3]}</span></div></li>`).join("")}</ul></div>`).join("");
+};
+$("flt").addEventListener("click",e=>{const k=e.target.closest("button")?.dataset.k;if(k){cur=k;draw()}});
+draw();
+addEventListener("claude:export",e=>e.detail.setRows("#years",cv.map(r=>({연도:String(r[0]),분류:r[1],내용:r[2],상세:r[3]}))));
+
+document.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent="복사됨"}
+  catch(e){b.textContent="직접 복사해 주세요"}
+  setTimeout(()=>b.textContent="복사",2000);
+}));
+}
+</script>
+</body>
+</html>
